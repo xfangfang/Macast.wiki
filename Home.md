@@ -5,6 +5,10 @@ Feel invited to contribute your knowledge to this service!
 
 ## Manual Pages
 
+[[Installation]]
+
+[[Custom Renderer]]
+
 
 ## Frequently Asked Questions
 
