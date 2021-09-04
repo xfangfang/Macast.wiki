@@ -16,7 +16,7 @@ Encountering any problems while you were working on this project? Then find or c
 
 ## Downloads
 
-* [stable](https://github.com/xfangfang/Macast/releases/test)
+* [stable](https://github.com/xfangfang/Macast/releases/latest)
 * [nightly build](https://github.com/xfangfang/Macast/actions)
 
 ## Contributing
