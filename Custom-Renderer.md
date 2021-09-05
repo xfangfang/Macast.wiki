@@ -1,14 +1,33 @@
-With just a few lines of code, you can publish your device as DLNA renderer.
+With just a few lines of code, you can publish your device as a DLNA renderer.
 
 ### Tutorials
 
+##### 1. install macast
 First, You need install macast via pip. see: https://github.com/xfangfang/Macast/wiki/Installation#pip
 
-Then refer to the following example or MPVRenderer (located at macast_renderer/mpv.py) create your CustomRenderer class which inherits the Renderer class in macast/renderer.py
-
-You need to implement part of the following callbacks to get data from DLNA clients.(At least **set_media_url** needs to be implemented to obtain the media url from DLNA clients.)
+##### 2. run the minimal demo
+Then refer to the following example or MPVRenderer (located at macast_renderer/mpv.py) create your own CustomRenderer class which inherits the Renderer class.
 
 ```python
+# a minimal demo
+# this demo will print the media url when you push a media file through your phone
+from macast import cli, Renderer
+
+class CustomRenderer(Renderer):
+    def set_media_url(self, url):
+        print(url)
+
+if __name__ == '__main__':
+    cli(CustomRenderer())
+```
+
+##### 3. more api
+- You need to implement part of the following method to get data from DLNA clients.(At least **set_media_url** needs to be implemented to obtain the media url from DLNA clients.)
+
+    <details>
+    <summary><b>Methods needed to be implemented:</b></summary>
+
+    ```python
     def set_media_stop(self):
         pass
 
@@ -42,20 +61,27 @@ You need to implement part of the following callbacks to get data from DLNA clie
         """ data : string position, 00:00:00
         """
         pass
-```
+    ```
+    </details>
 
-When your CustomRenderer status is updated, you need to call some of the following functions to notify the DLNA clients of the new changes.
+- When your CustomRenderer status is updated, you need to call some of the following methods to notify the DLNA clients of the new changes.
 
-```python
-    # data : string position, 00:00:00
+    <details>
+    <summary><b>Methods needed to be called:</b></summary>
+
+    ```python
+    # The current position of the media you are playing
+    # data : string, 00:00:00
     self.set_state_position(data)
 
-    # data : string position, 00:00:00
+    # The length of the media you are playing
+    # data : string, 00:00:00
     self.set_state_duration(data):
 
     # data : string in [PLAYING, PAUSED_PLAYBACK, STOPPED, NO_MEDIA_PRESENT, TRANSITIONING]
     self.set_state_transport(data):
 
+    # If there is an error in the media you play (for example, the file format is not supported), call this method
     self.set_state_transport_error():
 
     # data : bool
@@ -63,10 +89,81 @@ When your CustomRenderer status is updated, you need to call some of the followi
 
     # data : int, range from 0 to 100
     self.set_state_volume(data)
+    ```
+    </details>
+
+### Examples
+
+###### example1 IINA
+
+Many people asked me if Macast could support IINA. Now a few lines of code which add supporting of iina for Macast is here.  
+This example only supports the control of IINA‘s start and stop. You can complete more functions base the code below.  
+In the future, macast will support the selection of players. Welcome to contribute your code then.
+
+<details>
+<summary><b>IINA Renderer code:</b></summary>
+
+```python
+# Copyright (c) 2021 by xfangfang. All Rights Reserved.
+#
+# Using iina as DLNA media renderer
+#
+
+import os
+import time
+import threading
+import subprocess
+from macast import cli
+from macast.renderer import Renderer
+
+IINA_PATH = '/Applications/IINA.app/Contents/MacOS/iina-cli'
+
+
+class IINARenderer(Renderer):
+    def __init__(self):
+        super(IINARenderer, self).__init__()
+        self.start_position = 0
+        self.position_thread_running = True
+        self.position_thread = threading.Thread(target=self.position_tick, daemon=True)
+        self.position_thread.start()
+        # a thread is started here to increase the playback position once per second
+        # to simulate that the media is playing.
+        self.iina = None
+
+    def position_tick(self):
+        while self.position_thread_running:
+            time.sleep(1)
+            self.start_position += 1
+            sec = self.start_position
+            position = '%d:%02d:%02d' % (sec // 3600, (sec % 3600) // 60, sec % 60)
+            self.set_state_position(position)
+
+    def set_media_stop(self):
+        if self.iina is not None:
+            self.iina.terminate()
+        try:
+            os.waitpid(-1, 1)
+        except Exception as e:
+            pass
+        self.set_state_transport('STOPPED')
+
+    def set_media_url(self, url):
+        self.start_position = 0
+        self.iina = subprocess.Popen([IINA_PATH, '--keep-running', url])
+        self.set_state_transport("PLAYING")
+
+    def stop(self):
+        super(IINARenderer, self).stop()
+        self.set_media_stop()
+
+
+if __name__ == '__main__':
+    cli(IINARenderer())
 ```
+</details>
 
+###### example2 PI-FM-RDS
 
-### Example
 This example runs on raspberry pi,it receives MP3 audio from DLNA client, and sends FM broadcast through [PiFmRds](https://github.com/ChristopheJacquet/PiFmRds)
 
 > **Warning and Disclaimer**  
@@ -80,6 +177,8 @@ This example runs on raspberry pi,it receives MP3 audio from DLNA client, and se
 >
 > I could not be held liable for any misuse of your own Raspberry Pi. Any experiment is made under your own responsibility.
 
+<details>
+<summary><b>PI FM RDS Renderer code:</b></summary>
 
 ```python
 # Copyright (c) 2021 by xfangfang. All Rights Reserved.
@@ -100,8 +199,12 @@ class PIFMRenderer(Renderer):
     def __init__(self):
         super(PIFMRenderer, self).__init__()
         self.start_position = 0
-        self.position_thread = None
-        self.position_thread_running = False
+        self.position_thread_running = True
+        self.position_thread = threading.Thread(target=self.position_tick, daemon=True)
+        self.position_thread.start()
+        # Because the playback progress cannot be easily obtained from **sox**,
+        # a thread is started here to increase the playback position once per second
+        # to simulate that the audio is playing.
         self.sox = None
         self.fm = subprocess.Popen(['sudo', 'pi_fm_rds', '-freq', '108', '-audio', '-'],
                                    stdin=subprocess.PIPE,
@@ -122,25 +225,14 @@ class PIFMRenderer(Renderer):
         self.set_state_transport('STOPPED')
 
     def set_media_url(self, data):
-        self.position_thread_running = False
-        if self.position_thread is not None:
-            self.position_thread.join()
-
         self.start_position = 0
-        self.position_thread_running = True
-        self.position_thread = threading.Thread(target=self.position_tick, args=())
-        self.position_thread.start()
-        # Because the playback progress cannot be easily obtained from **sox**,
-        # a thread is started here to increase the playback position once per second
-        # to simulate that the audio is playing.
-
         self.sox = subprocess.Popen(['sox', '-t', 'mp3', data, '-t', 'wav', '-'],
                                     stdout=self.fm.stdin)
         self.set_state_transport("PLAYING")
 
     def stop(self):
         super(PIFMRenderer, self).stop()
-        os._exit()
+        os._exit(0)
 
 
 if __name__ == '__main__':
@@ -149,3 +241,4 @@ if __name__ == '__main__':
     # gui(PIFMRenderer())
 
 ```
+</details>
