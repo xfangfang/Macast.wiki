@@ -178,7 +178,7 @@ import os
 import time
 import threading
 import subprocess
-from macast import cli
+from macast import cli, gui
 from macast.renderer import Renderer
 
 POTPLAYER_PATH = '%HOMEPATH%\\Downloads\\PotPlayer64\\PotPlayermini64.exe'
@@ -208,7 +208,7 @@ class PotplayerRenderer(Renderer):
 
     def set_media_url(self, url):
         self.start_position = 0
-        subprocess.Popen([POTPLAYER_PATH, url])
+        subprocess.Popen('{} "{}"'.format(POTPLAYER_PATH, url), shell=True)
         self.set_state_transport("PLAYING")
 
     def stop(self):
@@ -220,7 +220,9 @@ class PotplayerRenderer(Renderer):
 
 
 if __name__ == '__main__':
-    cli(PotplayerRenderer())
+    gui(PotplayerRenderer())
+    # or using cli to disable taskbar menu
+    # cli(PotplayerRenderer())
 
 ```
 </details>
