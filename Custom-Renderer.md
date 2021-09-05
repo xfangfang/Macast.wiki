@@ -1,11 +1,11 @@
 With just a few lines of code, you can publish your device as a DLNA renderer.
 
-### Tutorials
+## Tutorials
 
-##### 1. install macast
+### 1. install macast
 First, You need install macast via pip. see: https://github.com/xfangfang/Macast/wiki/Installation#pip
 
-##### 2. run the minimal demo
+### 2. run the minimal demo
 Then refer to the following example or MPVRenderer (located at macast_renderer/mpv.py) create your own CustomRenderer class which inherits the Renderer class.
 
 ```python
@@ -21,7 +21,7 @@ if __name__ == '__main__':
     cli(CustomRenderer())
 ```
 
-##### 3. more api
+### 3. more api
 - You need to implement part of the following method to get data from DLNA clients.(At least **set_media_url** needs to be implemented to obtain the media url from DLNA clients.)
 
     <details>
@@ -92,9 +92,9 @@ if __name__ == '__main__':
     ```
     </details>
 
-### Examples
+## Examples
 
-###### example1 IINA
+### 1. example IINA
 
 Many people asked me if Macast could support IINA. Now a few lines of code which add supporting of iina for Macast is here.  
 This example only supports the control of IINA‘s start and stop. You can complete more functions base the code below.  
@@ -162,7 +162,7 @@ if __name__ == '__main__':
 ```
 </details>
 
-###### example2 PI-FM-RDS
+### 2. example PI-FM-RDS
 
 This example runs on raspberry pi,it receives MP3 audio from DLNA client, and sends FM broadcast through [PiFmRds](https://github.com/ChristopheJacquet/PiFmRds)
 
