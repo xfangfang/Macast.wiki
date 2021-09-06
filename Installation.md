@@ -1,4 +1,4 @@
-# Package management
+# Package manager
 **needed python >= 3.6**
 ### pip
 Macast supports using pip to install directly to your computer. It is recommended to run Macast in a virtual environment.
@@ -15,6 +15,10 @@ macast-gui
 
 ### aur
 please refer to : https://aur.archlinux.org/packages/macast-git/
+
+Thanks to [@icepie](https://github.com/icepie)  
+Related issue: https://github.com/xfangfang/Macast/issues/20
+
 
 ### snap
 coming soon
