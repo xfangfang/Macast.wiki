@@ -181,7 +181,6 @@ The code is almost the same as that of IINA, only slightly different when the pl
 # <macast.version>0.1</macast.version>
 # <macast.platform>win32</macast.title>
 
-from macast_renderer.potplayer import POTPLAYER_PATH
 import os
 import time
 import threading
