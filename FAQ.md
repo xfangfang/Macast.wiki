@@ -66,7 +66,6 @@ check the shell command in [docs/i18n.md](https://github.com/xfangfang/Macast/bl
   ```
   fs-screen==1
   ```
-  *this option tells mpv to fullscreen open a new video in desktop 1.*
+  *this option tells mpv to fullscreen open a new video in desktop 1. more about fs-screen options: https://mpv.io/manual/stable/#options-fs-screen*
 
-  more about fs-screen options: https://mpv.io/manual/stable/#options-fs-screen
-  In this way, you can also modify the shortcut keys of the mpv player.
+  In this way, you can also modify the shortcut keys of the mpv player -- just put **input.conf** to the same directory: https://mpv.io/manual/stable/#input-conf
