@@ -50,3 +50,23 @@ Or select a third-party player plug-in (available in [beta version](https://gith
 
 check the shell command in [docs/i18n.md](https://github.com/xfangfang/Macast/blob/main/docs/i18n.md), feel free to open a pull requests.
 
+## How to set personal configurations to mpv
+
+  refer to the mpv manual about how to set personal configs: https://mpv.io/manual/stable/#files
+
+  create a configuration file at :
+
+  | platform | path |
+  | --- | --- |
+  | MacOS | `~/.config/mpv/mpv.conf` |
+  | Linux | `~/.config/mpv/mpv.conf` |
+  | Windows | `%HOMEPATH%\AppData\Roaming\mpv\mpv.conf` |
+
+  and put some mpv command line options into the **configuration file**, like:
+  ```
+  fs-screen==1
+  ```
+  *this option tells mpv to fullscreen open a new video in desktop 1.*
+
+  more about fs-screen options: https://mpv.io/manual/stable/#options-fs-screen
+  In this way, you can also modify the shortcut keys of the mpv player.
