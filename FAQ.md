@@ -5,15 +5,14 @@ Just open this app, and a small icon will appear in the **menubar** / **taskbar*
 You can copy the video link after the video is casted：  
 <img align="center" width="256" src="https://github.com/xfangfang/xfangfang.github.io/raw/master/assets/img/macast/copy_uri.png" alt="copy_uri" height="auto"/>
 
-Or select a third-party player plug-in (available in [beta version](https://github.com/xfangfang/Macast/actions))  
+Or select a third-party player plug-in (Macast > v0.6)  
 <img align="center" width="256" src="https://github.com/xfangfang/xfangfang.github.io/raw/master/assets/img/macast/select_renderer.png" alt="select_renderer" height="auto"/>
 
-## How to use third-party player plug-in
-  1. Download the [beta version](https://github.com/xfangfang/Macast/actions) from GitHub actions
-  2. Download the plugin you want from [xfangfang/Macast-plugins](https://github.com/xfangfang/Macast-plugins)
-  3. Open the Macast, and click `Open Config Directory` in the setting menu
-  4. put **[some plugin].py** in renderer directory
-  5. Restart Macast and choose the plugins you want
+## How to use third-party player plug-in(Macast > v0.6)
+  1. Download the plugin you want from [xfangfang/Macast-plugins](https://github.com/xfangfang/Macast-plugins)
+  2. Open the Macast, and click `Open Config Directory` in the setting menu
+  3. put **[some plugin].py** in renderer directory
+  4. Restart Macast and choose the plugins you want
 
   if you can't find any plug-in you want, check [here](https://github.com/xfangfang/Macast/wiki/Custom-Renderer) to learn how to write a custom renderer plug-in, and feel welcome to open a pull requests.
 
