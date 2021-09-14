@@ -18,17 +18,16 @@ Or select a third-party player plug-in (Macast > v0.6)
 
 ## Unable to find Macast from your DLNA client
   - Check whether your firewall blocks Macast.   
-    A simple way is to access the port opened by Macast from other devices (the default is 1068, and you can find in the settings menu)
+    A simple way to check firewall is to access the port opened by Macast from other devices (the default is 1068, and you can find in the settings menu)
   - Check your router.  
     You should open UPnP and close AP Isolation. 
   - Software problems.  
-    If you use an iOS application, please make sure that the app's permission to **find and connect to devices on your local network** is turned on.   
+    If you are using an iOS device, please make sure that the app's permission to **find and connect to devices on your local network** is turned on.   
     And on some application, you need to wait more than 30s to find Macast. Please wait patiently.
   - UDP multicast problem.  
-    DLNA uses UDP multicast to discover new devices. Port 1900 may be occupied on windows and some Linux. At this time, macast cannot receive requests from DLNA clients. In this case, please close other applications.  
-    It is said that Windows and some routers will have adaptation problems, resulting in the failure of windows to join multicast. In this case, You need to modify the windows registry to force IGMP version to v2. 
+    It is said that Windows and some routers will have adaptation problems, resulting in the failure of Windows to join multicast. In this case, You need to modify the windows registry to force IGMP version to v2. 
   - Multiple network cards or complex network conditions.   
-    To ensure that it can be used under the condition of single network card and the same LAN, solutions for more complex situations are still under consideration.
+    Ensure that Macast can be used under the condition of single network card and the same LAN with your DLNA client, solutions for more complex situations are still working in progress.
 
 
 ## Crash at startup
