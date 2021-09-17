@@ -11,6 +11,7 @@ Then refer to the following example or MPVRenderer (located at macast_renderer/m
 ```python
 # a minimal demo
 # this demo will print the media url when you push a media file through your phone
+
 from macast import cli, Renderer
 
 class CustomRenderer(Renderer):
@@ -21,7 +22,33 @@ if __name__ == '__main__':
     cli(CustomRenderer())
 ```
 
-### 3. more api
+### 5. set Macast metadata
+
+Please imitate the following headers to write your headers, otherwise Macast will not recognize your Python file as a plugin. 
+
+```python
+# a minimal demo
+# this demo will print the media url when you push a media file through your phone
+
+# Macast Metadata
+# <macast.title>DEMO Renderer</macast.title>
+# <macast.renderer>CustomRenderer</macast.renderer>
+# <macast.platform>darwin,win32,linux</macast.platform>
+# <macast.version>0.1</macast.version>
+# <macast.author>xfangfang</macast.author>
+# <macast.desc>this demo will print the media url when you push a media file through your phone</macast.desc>
+
+from macast import cli, Renderer
+
+class CustomRenderer(Renderer):
+    def set_media_url(self, url):
+        print(url)
+
+if __name__ == '__main__':
+    cli(CustomRenderer())
+```
+
+### 4. more api
 - You need to implement part of the following method to get data from DLNA clients.(At least **set_media_url** needs to be implemented to obtain the media url from DLNA clients.)
 
     <details>
@@ -93,6 +120,9 @@ if __name__ == '__main__':
     </details>
 
 ## Examples
+
+The following examples do not contain `Macast metadata`. Please go to [Macast-plugins](https://github.com/xfangfang/Macast-plugins) to find the complete code.
+
 
 ### 1. example IINA
 
@@ -173,13 +203,6 @@ The code is almost the same as that of IINA, only slightly different when the pl
 #
 # Using potplayer as DLNA media renderer
 #
-
-# <macast.title>PotPlayer</macast.title>
-# <macast.renderer>PotplayerRenderer</macast.title>
-# <macast.author>xfangfang</macast.author>
-# <macast.desc>PotPlayer support for Macast</macast.desc>
-# <macast.version>0.1</macast.version>
-# <macast.platform>win32</macast.title>
 
 import os
 import time
