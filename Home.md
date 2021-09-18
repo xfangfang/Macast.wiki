@@ -9,6 +9,8 @@ Feel invited to contribute your knowledge to this service!
 
 [[Custom Renderer]]
 
+[[Build From Source]]
+
 
 ## Frequently Asked Questions
 
