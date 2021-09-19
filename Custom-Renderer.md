@@ -22,7 +22,7 @@ if __name__ == '__main__':
     cli(CustomRenderer())
 ```
 
-### 5. set Macast metadata
+### 3. set Macast metadata
 
 Please imitate the following headers to write your headers, otherwise Macast will not recognize your Python file as a plugin. 
 
