@@ -1,6 +1,6 @@
 With just a few lines of code, you can publish your device as a DLNA renderer.
 
-## Tutorials
+## Tutorial
 
 ### 1. install macast
 First, You need install macast via pip. see: https://github.com/xfangfang/Macast/wiki/Installation#pip
@@ -91,13 +91,14 @@ if __name__ == '__main__':
     ```
     </details>
 
-- When your CustomRenderer status is updated, you need to call some of the following methods to notify the DLNA clients of the new changes.
+- When the player(CustomRenderer) running on the computer is operated by the user, you need to call some of the following methods to notify the DLNA clients of the new changes. 
 
     <details>
     <summary><b>Methods needed to be called:</b></summary>
 
     ```python
     # The current position of the media you are playing
+    # ATTENTION: Not to call this method in the self.set_media_position callback
     # data : string, 00:00:00
     self.set_state_position(data)
 
@@ -105,15 +106,20 @@ if __name__ == '__main__':
     # data : string, 00:00:00
     self.set_state_duration(data):
 
-    # data : string in [PLAYING, PAUSED_PLAYBACK, STOPPED, NO_MEDIA_PRESENT, TRANSITIONING]
+    # Very important!!!
+    # Call this function when the state of the played video changes
+    # PLAYING and STOPPED must be implemented
+    # data : string in [PLAYING, PAUSED_PLAYBACK, STOPPED]
     self.set_state_transport(data):
 
     # If there is an error in the media you play (for example, the file format is not supported), call this method
     self.set_state_transport_error():
 
+    # ATTENTION: Not to call this method in the self.set_media_mute callback
     # data : bool
     self.set_state_mute(data):
 
+    # ATTENTION: Not to call this method in the self.set_media_volume callback
     # data : int, range from 0 to 100
     self.set_state_volume(data)
     ```
