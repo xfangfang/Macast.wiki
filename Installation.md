@@ -1,10 +1,13 @@
 # Package manager
 **needed python >= 3.6**
 ### pip
-Macast supports using pip to install directly to your computer. It is recommended to run Macast in a virtual environment.
+Macast supports using pip to install directly to your computer. It is recommended to run Macast in a virtual environment.  
+**You need to install MPV manually and configure it in the system PATH**
 
 ```shell
 # install macast
+pip install macast
+# or install macast dev version
 pip install git+https://github.com/xfangfang/Macast.git@dev
 # run macast
 macast-cli
