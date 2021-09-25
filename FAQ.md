@@ -31,7 +31,8 @@ Or select a third-party player plug-in (Macast > v0.6)
 
 
 ## Crash at startup
-  Macast opens port 1068 by default. When there is a port conflict on your computer, the application will crash. Please try the [beta version](https://github.com/xfangfang/Macast/actions). In the beta version, Macast will automatically switch the conflicting ports, or load the ports you specify from the configuration file.
+  Macast opens port 1068 by default. When there is a port conflict on your computer, the application will crash. Please set the application port manually.
+, then Macast will load the ports you specify from the configuration file.
 
 ## Unable to close or unresponsive
   When a third-party player plug-in is used, the plug-in usually needs to open more threads or processes, resulting in a non response problem when the application exits, which is usually caused by the plug-in itself.
