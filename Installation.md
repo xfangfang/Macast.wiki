@@ -44,10 +44,9 @@ We provide Debian users with a DEB package(amd64) and a binary(amd64) file for o
 The binary and DEB package provided in release require glibc version to be higher than or equal to 2.28. Use `ldd --version` to check glibc version of your operating system.
 
 ##### Tested with these system
-**Please modify the following to add your operating system**
+*Please modify the following to add your operating system*
 
-- Ubuntu 20.04(need libappindicator3-dev installed)
-- Ubuntu 21.04(need libappindicator3-dev installed)
+- Ubuntu 20.04\21.04\21.10(need libappindicator3-dev installed)
 - Kbuntu 21.04
 - Deepin 20.2.3
 - UOS Home 21.0 Beta
