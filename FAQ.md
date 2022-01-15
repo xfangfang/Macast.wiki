@@ -63,16 +63,16 @@ check the shell command in [docs/i18n.md](https://github.com/xfangfang/Macast/bl
 
   and put some mpv command line options into the **configuration file**, like:
 
-  this option tells mpv which screen to go fullscreen to
   ```
   fs-screen==1
   ```
+  *this option tells mpv to fullscreen open a new video in desktop 1. more about fs-screen options: https://mpv.io/manual/stable/#options-fs-screen*
 
-  Convert the video to specified constant frame rate by duplicating or dropping frames as necessary
   ```
   vf=lavfi="fps=fps=60:round=down"
   ```
+  *Convert the video to specified constant frame rate by duplicating or dropping frames as necessary.*
 
-  *this option tells mpv to fullscreen open a new video in desktop 1. more about fs-screen options: https://mpv.io/manual/stable/#options-fs-screen*
+
 
   In this way, you can also modify the shortcut keys of the mpv player -- just put **input.conf** to the same directory: https://mpv.io/manual/stable/#input-conf
