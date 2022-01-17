@@ -22,6 +22,16 @@ please refer to : https://aur.archlinux.org/packages/macast-git/
 Thanks to [@icepie](https://github.com/icepie)  
 Related issue: https://github.com/xfangfang/Macast/issues/20
 
+### scoop
+The manifest has been added to the extras bucket, can now be installed with
+
+```powershell
+scoop bucket add extras
+scoop install macast
+```
+
+Thanks to [happytommyl](https://github.com/happytommyl)  
+Related issue: https://github.com/xfangfang/Macast/issues/102
 
 ### snap
 coming soon
