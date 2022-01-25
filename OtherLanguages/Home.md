@@ -1,4 +1,0 @@
-
-# Languages
-
-- zh_CN
