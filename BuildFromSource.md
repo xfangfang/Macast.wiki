@@ -1,60 +1,76 @@
-# i18n
-## create macast.pot
+Macast is built by `GitHub-Actions`, and can be compiled without local deployment environment. Build script is at [build-macast.yaml](https://github.com/xfangfang/Macast/blob/main/.github/workflows/build-macast.yaml).
 
-xgettext macast/macast.py -o i18n/macast.pot
+If you want to build Macast locally, you can refer to the following content.
 
-## create *.po files
+## 1. i18n
 
-mkdir -p i18n/zh_CN/LC_MESSAGES
-msginit --locale=zh_CN -i i18n/macast.pot -o i18n/zh_CN/LC_MESSAGES/macast.po
+Macast supports multiple languages with the help of multiple contributors. If you want to have languages support in the compiled Macast, you need to compile it first.
 
-## update *.po files
+If you want to add new languages to Macast or see which languages are currently supported, please check: [[Translation]]
 
-msgmerge -NU --no-location i18n/zh_CN/LC_MESSAGES/macast.po i18n/macast.pot
-sed -i ".back" 's/#~ //g' i18n/zh_CN/LC_MESSAGES/macast.po
+### build *.mo files
 
-## build *.mo files
+- Linux / macOS
 
-msgfmt -o i18n/zh_CN/LC_MESSAGES/macast.mo i18n/zh_CN/LC_MESSAGES/macast.po
+  ```shell
+  # linux: install gettext
+  sudo apt install -y gettext
+  # macos: install gettext
+  brew install gettext
+  
+  # run msgfmt
+  for file in i18n/*; do msgfmt -o $file/LC_MESSAGES/macast.mo $file/LC_MESSAGES/macast.po;echo $file;done
+  ```
+
+- Windows
+
+  ```powershell
+  # download gettext
+  $client.DownloadFile('https://github.com/xfangfang/Macast/releases/download/v0.1/gettext0.21-iconv1.16-static-64.zip','gettext.zip')
+  7z x -ogettext gettext.zip bin/msgfmt.exe
+  
+  # run msgfmt
+  Get-ChildItem i18n | ForEach-Object -Process{gettext/bin/msgfmt -o $_/LC_MESSAGES/macast.mo $_/LC_MESSAGES/macast.po;echo $_.name}
+  ```
 
 
 
-# build
-
-On windows and Linux, we use **pystray**  to add menubar icon support, and use **pyinstaller** to package application.
-We use **rumps** and **py2app** on MacOS which have better performance and smaller package size.
+## 2. Run && Build
 
 
-## Development under MacOS
+### Development under MacOS
 
-### 1. download mpv
+#### 1. download mpv
 
 ```shell
 wget https://laboratory.stolendata.net/~djinn/mpv_osx/mpv-latest.tar.gz
 mkdir -p bin && tar --strip-components 2 -C bin -xzvf mpv-latest.tar.gz mpv.app/Contents/MacOS
 ```
 
-### 2. debug
+#### 2. run the source code
 
 ```shell
-pip install -r requirements/darwin.txt
+pip install -r requirements.txt
 python Macast.py
 ```
 
-### 3. package
+#### 3. package
 
 ```shell
 pip install py2app
-pip install setuptools==44.0.0 # try this if you cannot run Macast.app
+# try to install this version of setuptools if you cannot run Macast.app after build
+pip install setuptools==44.0.0 
 python setup.py py2app
 cp -R bin dist/Macast.app/Contents/Resources/
 open dist
 ```
 
 
-## Development under Windows
+### Development under Windows
 
-### 1. download mpv
+#### 1. download mpv
+
+You can download the latest MPV instead of using the MPV in the link below.
 
 ```powershell
 $client = new-object System.Net.WebClient
@@ -62,33 +78,43 @@ $client.DownloadFile('https://nchc.dl.sourceforge.net/project/mpv-player-windows
 7z x -obin mpv.7z *.exe
 ```
 
-### 2. debug
+#### 2. run the source code
 
 ```powershell
-pip install -r requirements/common.txt
+pip install -r requirements.txt
 python Macast.py
 ```
 
-### 3. package
+#### 3. package
 
 ```powershell
 pip install pyinstaller
-pyinstaller --noconfirm -F -w --additional-hooks-dir=. --add-data=".version;." --add-data="macast/xml/*;macast/xml"  --add-data="i18n/zh_CN/LC_MESSAGES/*.mo;i18n/zh_CN/LC_MESSAGES" --add-data="assets/*;assets" --add-binary="bin/mpv.exe;bin" --icon=assets/icon.ico Macast.py
+# build
+pyinstaller --noconfirm -F -w ^
+--additional-hooks-dir=. ^
+--add-data="macast/.version;." ^
+--add-data="macast/xml/*;macast/xml" ^
+--add-data="i18n/zh_CN/LC_MESSAGES/*;i18n/zh_CN/LC_MESSAGES" ^
+--add-data="macast/assets/*;macast/assets" ^
+--add-data="macast/assets/fonts/*;macast/assets/fonts" ^
+--add-binary="bin/mpv.exe;bin" ^
+--icon=macast/assets/icon.ico ^
+Macast.py
 ```
 
 
-## Development under Linux (example: Ubuntu)
+### Development under Linux (example: Ubuntu)
 
-### 1. install mpv
+#### 1. install mpv
 
 ```shell
 sudo apt install mpv
 ```
 
-### 2. debug
+#### 2. run the source code
 
 ```shell
-pip install -r requirements/common.txt
+pip install -r requirements.txt
 python Macast.py
 # if there is something wrong, try this:
 export PYSTRAY_BACKEND=gtk && python3 Macast.py
@@ -106,49 +132,31 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 if there is something wrong, try: **sudo apt-get install python3-gi**
 
-if you use conda, check this https://stackoverflow.com/a/40303128
+if you are using conda, check this https://stackoverflow.com/a/40303128
 
-For details of GUI support, please refer to: https://pystray.readthedocs.io/en/latest/usage.html#selecting-a-backend
-
-
-### 3. package
-
-```shell
-# build binary
-pip install pyinstaller
-pyinstaller --noconfirm -F -w --additional-hooks-dir=. --add-data=".version:." --add-data="macast/xml/*:macast/xml"  --add-data="i18n/zh_CN/LC_MESSAGES/*.mo:i18n/zh_CN/LC_MESSAGES" --add-data="assets/*:assets" Macast.py
-# build deb
-export VERSION=`cat .version`
-mkdir -p dist/DEBIAN
-mkdir -p dist/usr/bin
-mkdir -p dist/usr/share/applications
-mkdir -p dist/usr/share/icons
-echo -e "Package: Macast\nVersion: ${VERSION}\nArchitecture: amd64\nMaintainer: xfangfang\nDescription: DLNA Media Renderer\nDepends: mpv" > dist/DEBIAN/control
-echo -e "[Desktop Entry]\nName=Macast\nComment=DLNA Media Renderer\nExec=/usr/bin/macast\nIcon=/usr/share/icons/Macast.png\nTerminal=false\nType=Application\nCategories=Video" > dist/usr/share/applications/macast.desktop
-mv dist/Macast dist/usr/bin/macast
-cp assets/icon.png dist/usr/share/icons/Macast.png
-dpkg -b dist Macast-v${VERSION}.deb
-```
+For details of GUI support, please refer to: https://pystray.readthedocs.io/en/latest/usage.html#selecting-a-backend 
 
 
-### 4. build with docker (Thanks to **cdrx/docker-pyinstaller**)
+#### 3. build with docker (x64)
 
-Not sure whether it can run normally, used to add support for older versions of Linux.
+To avoid the differences between different Linux operating systems, we use docker to build Macast.
 
 
 ```shell
-cp requirements/common.txt requirements.txt
-docker run \
-  --env PYPI_INDEX_URL="https://pypi.tuna.tsinghua.edu.cn/simple" \
-  --env PYPI_URL="https://pypi.tuna.tsinghua.edu.cn" \
-  --rm -v "$(pwd):/src/" xfangfang/pyinstaller-linux:python3 \
-    'pip install --upgrade pip &&\
-    pip install --no-use-pep517 --upgrade pyinstaller &&\
-    pyinstaller --noconfirm -F -w \
-      --additional-hooks-dir=. \
-      --add-data=".version:." \
-      --add-data="macast/xml/*:macast/xml" \
-      --add-data="i18n/zh_CN/LC_MESSAGES/*.mo:i18n/zh_CN/LC_MESSAGES" \
-      --add-data="assets/*:assets" \
-    Macast.py'
+docker run --rm -v "$(pwd):/src/" xfangfang/build-macast \
+'pip install -r requirements.txt && \
+pip install -U pyinstaller && \
+pyinstaller --noconfirm -F -w \
+--additional-hooks-dir=. \
+--add-data="macast/.version:." \
+--add-data="macast/xml/*:macast/xml" \
+--add-data="i18n/zh_CN/LC_MESSAGES/*:i18n/zh_CN/LC_MESSAGES" \
+--add-data="macast/assets/*:macast/assets" \
+--add-data="macast/assets/fonts/*:macast/assets/fonts" \
+--exclude-module=tkinter \
+--distpath="app" \
+Macast.py'
 ```
+
+The docker image used in the construction can be built from the dockerfile in the root directory of this project or you can also use our pre built image: `xfangfang/build-macast:latest`
+
