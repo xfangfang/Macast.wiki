@@ -37,7 +37,7 @@ Related issue: https://github.com/xfangfang/Macast/issues/102
 coming soon
 
 # Prebuilt
-You can download the prebuilt macast from here: https://github.com/xfangfang/Macast/releases
+You can download the prebuilt macast from here: [https://github.com/xfangfang/Macast/releases](https://bit.ly/3IkzbzQ)
 ### Windows
 support Windows 7 and higher.  
 At present, there is no installation package. Click **Macast-*.exe** directly to run automatically in the taskbar
