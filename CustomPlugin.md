@@ -1,4 +1,4 @@
-With just a few lines of code, you can publish your device as a DLNA renderer.1
+With just a few lines of code, you can publish your device as a DLNA renderer.
 
 ## Tutorial
 
